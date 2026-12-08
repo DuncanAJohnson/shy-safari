@@ -178,6 +178,21 @@ const en = {
     "preview.title": "Halloween characters",
     "preview.opening": "Out from the start",
     "preview.unlocks": "Unlocks {date}",
+    "backup.title": "Back up your progress",
+    "backup.hint":
+      "Your classes and the animals each one has collected are saved in this browser. Download a backup now and then, and restore it here or on another computer.",
+    "backup.download": "Download backup",
+    "backup.restore": "Restore…",
+    "backup.unreadable": "This backup could not be read.",
+    "backup.failed":
+      "The backup could not be restored. Nothing in this browser was changed.",
+    "backup.restoreTitle": "Restore this backup?",
+    "backup.restoreFile": "{file}, made on {date}.",
+    "backup.restoreClasses": "Classes in it: {names}.",
+    "backup.restoreWarning":
+      "Restoring replaces the classes in this browser and everything they have collected. A class that is not in the backup is deleted.",
+    "backup.downloadFirst": "Download current progress first",
+    "backup.replace": "Replace and reload",
     "settings.savedNote":
       "Settings are saved on this computer only. Microphone audio never leaves the device.",
     "goal.silent.label": "Silent",
@@ -835,6 +850,21 @@ const es = {
     "preview.title": "Personajes de Halloween",
     "preview.opening": "Desde el principio",
     "preview.unlocks": "Se desbloquea el {date}",
+    "backup.title": "Guarda una copia de tu progreso",
+    "backup.hint":
+      "Tus clases y los animales que ha reunido cada una se guardan en este navegador. Descarga una copia de vez en cuando y restáurala aquí o en otra computadora.",
+    "backup.download": "Descargar copia",
+    "backup.restore": "Restaurar…",
+    "backup.unreadable": "No se pudo leer esta copia.",
+    "backup.failed":
+      "No se pudo restaurar la copia. No se cambió nada en este navegador.",
+    "backup.restoreTitle": "¿Restaurar esta copia?",
+    "backup.restoreFile": "{file}, creada el {date}.",
+    "backup.restoreClasses": "Clases que contiene: {names}.",
+    "backup.restoreWarning":
+      "Al restaurar se reemplazan las clases de este navegador y todo lo que han reunido. Las clases que no estén en la copia se eliminan.",
+    "backup.downloadFirst": "Descargar primero el progreso actual",
+    "backup.replace": "Reemplazar y recargar",
     "settings.savedNote":
       "Los ajustes se guardan solo en esta computadora. El sonido del micrófono nunca sale del dispositivo.",
     "goal.silent.label": "Silencio",
@@ -1463,6 +1493,21 @@ const fr = {
     "preview.title": "Personnages d’Halloween",
     "preview.opening": "Là dès le début",
     "preview.unlocks": "Débloqué le {date}",
+    "backup.title": "Sauvegarder votre progression",
+    "backup.hint":
+      "Vos classes et les animaux que chacune a réunis sont enregistrés dans ce navigateur. Téléchargez une sauvegarde de temps en temps, puis restaurez-la ici ou sur un autre ordinateur.",
+    "backup.download": "Télécharger la sauvegarde",
+    "backup.restore": "Restaurer…",
+    "backup.unreadable": "Cette sauvegarde est illisible.",
+    "backup.failed":
+      "La sauvegarde n’a pas pu être restaurée. Rien n’a été modifié dans ce navigateur.",
+    "backup.restoreTitle": "Restaurer cette sauvegarde ?",
+    "backup.restoreFile": "{file}, créée le {date}.",
+    "backup.restoreClasses": "Classes qu’elle contient : {names}.",
+    "backup.restoreWarning":
+      "La restauration remplace les classes de ce navigateur et tout ce qu’elles ont réuni. Une classe absente de la sauvegarde est supprimée.",
+    "backup.downloadFirst": "Télécharger d’abord la progression actuelle",
+    "backup.replace": "Remplacer et recharger",
     "settings.savedNote":
       "Les réglages sont enregistrés sur cet ordinateur uniquement. Le son du micro ne quitte jamais l’appareil.",
     "goal.silent.label": "Silence",

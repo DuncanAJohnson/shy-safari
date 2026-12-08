@@ -1,0 +1,95 @@
+import { describe, expect, it } from "bun:test";
+import type { ClassList } from "./classList";
+import {
+  buildProgressFile,
+  parseProgressFile,
+  parseSightings,
+  progressFileName,
+} from "./progressFile";
+
+const two: ClassList = {
+  classes: [
+    { id: "a1", name: "Period 2" },
+    { id: "b2", name: "" },
+  ],
+  currentId: "b2",
+};
+
+const counts: Record<string, Record<string, number>> = {
+  a1: { "savanna:lion": 3, "reef:clownfish": 1 },
+};
+
+const now = new Date(2026, 11, 8, 9, 30);
+
+function build() {
+  return buildProgressFile(two, (id) => counts[id] ?? {}, now);
+}
+
+describe("parseSightings", () => {
+  it("keeps only whole, positive counts", () => {
+    expect(
+      parseSightings({ a: 2, b: 0, c: -1, d: 1.5, e: "3", f: null }),
+    ).toEqual({ a: 2 });
+  });
+
+  it("makes nothing of what is not a record", () => {
+    expect(parseSightings(null)).toEqual({});
+    expect(parseSightings([1, 2])).toEqual({});
+    expect(parseSightings("x")).toEqual({});
+  });
+});
+
+describe("a progress file", () => {
+  it("comes back exactly as it was saved", () => {
+    const file = build();
+    expect(parseProgressFile(JSON.stringify(file))).toEqual(file);
+  });
+
+  it("holds every Class and what it collected", () => {
+    const file = build();
+    expect(file.currentId).toBe("b2");
+    expect(file.classes).toEqual([
+      { id: "a1", name: "Period 2", sightings: counts.a1 },
+      { id: "b2", name: "", sightings: {} },
+    ]);
+  });
+
+  it("is refused when it is not this app's backup", () => {
+    expect(parseProgressFile("not json")).toBeNull();
+    expect(parseProgressFile("null")).toBeNull();
+    expect(parseProgressFile(JSON.stringify({ classes: [] }))).toBeNull();
+    expect(
+      parseProgressFile(JSON.stringify({ ...build(), format: "other" })),
+    ).toBeNull();
+    expect(
+      parseProgressFile(JSON.stringify({ ...build(), version: 2 })),
+    ).toBeNull();
+    expect(
+      parseProgressFile(JSON.stringify({ ...build(), classes: [] })),
+    ).toBeNull();
+  });
+
+  it("drops Classes whose id could not be the app's, and repeats", () => {
+    const file = parseProgressFile(
+      JSON.stringify({
+        ...build(),
+        currentId: "x:y",
+        classes: [
+          { id: "x:y", name: "Sneaky" },
+          { id: "a1", name: "  Period   2 ", sightings: { "savanna:lion": 2 } },
+          { id: "a1", name: "Again" },
+        ],
+      }),
+    );
+    expect(file?.classes).toEqual([
+      { id: "a1", name: "Period 2", sightings: { "savanna:lion": 2 } },
+    ]);
+    expect(file?.currentId).toBe("a1");
+  });
+});
+
+describe("progressFileName", () => {
+  it("carries the day it was made", () => {
+    expect(progressFileName(now)).toBe("shy-safari-backup-2026-12-08.json");
+  });
+});

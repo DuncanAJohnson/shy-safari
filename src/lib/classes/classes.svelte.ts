@@ -22,6 +22,11 @@ import {
   selectClass,
   type ClassList,
 } from "./classList";
+import {
+  buildProgressFile,
+  parseSightings,
+  type ProgressFile,
+} from "./progressFile";
 
 const STORAGE_KEY = "class-noise-level:classes";
 
@@ -103,7 +108,72 @@ class Classes {
   /** Deletes the Class and everything it kept. There is no undo. */
   remove(id: string) {
     this.#set(removeClass(this.#list, id, newId()));
-    if (!browser) return;
+    if (browser) this.#forget(id);
+  }
+
+  /** Every Class and its Collection, as a backup the teacher can keep. */
+  exportProgress(): ProgressFile {
+    return buildProgressFile(
+      this.#list,
+      (id) => {
+        if (!browser) return {};
+        try {
+          return parseSightings(
+            JSON.parse(localStorage.getItem(prefix(id) + "sightings") ?? "{}"),
+          );
+        } catch {
+          return {};
+        }
+      },
+      new Date(),
+    );
+  }
+
+  /**
+   * Replace the Classes and their Collections with a backup's. A Class that
+   * is also in the backup keeps whatever else it had (its Notes, the
+   * Creatures out now); one that is not is deleted. All or nothing: false
+   * means nothing was changed. The page must reload afterwards, since
+   * everything on screen was read from what this replaces.
+   */
+  restoreProgress(file: ProgressFile): boolean {
+    if (!browser) return false;
+    const writes: [key: string, value: string][] = [
+      [
+        STORAGE_KEY,
+        JSON.stringify({
+          classes: file.classes.map(({ id, name }) => ({ id, name })),
+          currentId: file.currentId,
+        } satisfies ClassList),
+      ],
+      ...file.classes.map(({ id, sightings }): [string, string] => [
+        prefix(id) + "sightings",
+        JSON.stringify(sightings),
+      ]),
+    ];
+    const before: [key: string, value: string | null][] = [];
+    try {
+      for (const [key] of writes) before.push([key, localStorage.getItem(key)]);
+      for (const [key, value] of writes) localStorage.setItem(key, value);
+    } catch {
+      try {
+        for (const [key, value] of before) {
+          if (value === null) localStorage.removeItem(key);
+          else localStorage.setItem(key, value);
+        }
+      } catch {
+        // Storage is gone altogether, so nothing was kept to put back.
+      }
+      return false;
+    }
+    const kept = new Set(file.classes.map(({ id }) => id));
+    for (const { id } of this.#list.classes) {
+      if (!kept.has(id)) this.#forget(id);
+    }
+    return true;
+  }
+
+  #forget(id: string) {
     try {
       const doomed = prefix(id);
       const keys = Array.from({ length: localStorage.length }, (_, index) =>

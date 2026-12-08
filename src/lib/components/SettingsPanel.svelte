@@ -8,7 +8,19 @@
    * to it.
    */
 
-  import { t, tIn, type UiKey } from "$lib/i18n/index.svelte";
+  import { classes } from "$lib/classes/classes.svelte";
+  import {
+    parseProgressFile,
+    progressFileName,
+    type ProgressFile,
+  } from "$lib/classes/progressFile";
+  import {
+    className,
+    current,
+    t,
+    tIn,
+    type UiKey,
+  } from "$lib/i18n/index.svelte";
   import type { App } from "$lib/app.svelte";
   import {
     ARRIVAL_RATE_PRESETS,
@@ -41,7 +53,64 @@
   const COUNTER_MODES: CounterMode[] = ["arrived", "present"];
 
   let previewOpen = $state(false);
+
+  let filePicker = $state<HTMLInputElement>();
+  let backupError = $state<UiKey | null>(null);
+  /** A backup the teacher chose, waiting for them to confirm. */
+  let restoring = $state<{ name: string; file: ProgressFile } | null>(null);
+
+  function focus(node: HTMLElement) {
+    node.focus();
+  }
+
+  function downloadBackup() {
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify(classes.exportProgress(), null, 2)], {
+        type: "application/json",
+      }),
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = progressFileName(new Date());
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  /** Reading a file changes nothing: it only opens the confirmation. */
+  async function chooseBackup(event: Event) {
+    const input = event.currentTarget as HTMLInputElement;
+    const chosen = input.files?.[0];
+    // So choosing the same file again still counts as a change.
+    input.value = "";
+    if (!chosen) return;
+    backupError = null;
+    const file = parseProgressFile(await chosen.text().catch(() => ""));
+    if (file) restoring = { name: chosen.name, file };
+    else backupError = "backup.unreadable";
+  }
+
+  function restoreBackup() {
+    if (!restoring) return;
+    if (classes.restoreProgress(restoring.file)) {
+      // Everything on screen was read from what the backup just replaced.
+      location.reload();
+      return;
+    }
+    restoring = null;
+    backupError = "backup.failed";
+  }
+
+  function cancelRestore() {
+    restoring = null;
+    filePicker?.focus();
+  }
 </script>
+
+<svelte:window
+  onkeydown={(event) => {
+    if (event.key === "Escape" && restoring) cancelRestore();
+  }}
+/>
 
 <div
   class="absolute inset-0 z-50 flex justify-end bg-slate-900/40"
@@ -297,10 +366,114 @@
       {/if}
     </section>
 
+    <section class="mt-6 space-y-3">
+      <h2 class="text-sm font-semibold tracking-wide text-slate-500 uppercase">
+        {t("backup.title")}
+      </h2>
+      <p class="text-sm text-slate-600">{t("backup.hint")}</p>
+      <div class="flex flex-wrap gap-2">
+        <button
+          class="rounded-md border border-slate-400 px-3 py-1.5 text-sm font-medium hover:bg-slate-50"
+          onclick={downloadBackup}
+        >
+          {t("backup.download")}
+        </button>
+        <!-- A label, so the button is the file picker itself. -->
+        <label
+          class="cursor-pointer rounded-md border border-slate-400 px-3 py-1.5 text-sm font-medium focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-slate-900 hover:bg-slate-50"
+        >
+          {t("backup.restore")}
+          <input
+            bind:this={filePicker}
+            type="file"
+            accept=".json,application/json"
+            class="sr-only"
+            onchange={chooseBackup}
+          />
+        </label>
+      </div>
+      {#if backupError}
+        <p class="text-sm text-rose-700" role="alert">{t(backupError)}</p>
+      {/if}
+    </section>
+
     <p class="mt-6 text-xs text-slate-500">
       {t("settings.savedNote")}
     </p>
   </aside>
+
+  {#if restoring}
+    {@const made = new Date(restoring.file.createdAt)}
+    <!-- Above the panel, and its backdrop cancels rather than closing both. -->
+    <div
+      class="absolute inset-0 z-10 flex items-center justify-center bg-slate-900/40 p-4"
+      role="presentation"
+      onclick={(event) =>
+        event.target === event.currentTarget && cancelRestore()}
+    >
+      <div
+        class="w-full max-w-sm rounded-xl bg-white p-6 shadow-xl"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="restore-backup-title"
+        aria-describedby="restore-backup-body"
+      >
+        <h2
+          id="restore-backup-title"
+          class="text-lg font-semibold text-slate-900"
+        >
+          {t("backup.restoreTitle")}
+        </h2>
+        <div
+          id="restore-backup-body"
+          class="mt-2 space-y-2 text-sm text-slate-600"
+        >
+          <p class="break-words">
+            {#if isNaN(made.getTime())}
+              {restoring.name}
+            {:else}
+              {t("backup.restoreFile", {
+                file: restoring.name,
+                date: made.toLocaleDateString(current().locale, {
+                  dateStyle: "long",
+                }),
+              })}
+            {/if}
+          </p>
+          <p class="break-words">
+            {t("backup.restoreClasses", {
+              names: restoring.file.classes
+                .map((info) => className(info.name))
+                .join(", "),
+            })}
+          </p>
+          <p>{t("backup.restoreWarning")}</p>
+        </div>
+        <div class="mt-5 flex flex-wrap justify-end gap-2">
+          <!-- Focused first, so a stray Enter keeps what is here. -->
+          <button
+            class="rounded-full border border-slate-300 px-4 py-2 text-sm hover:bg-slate-50"
+            onclick={cancelRestore}
+            {@attach focus}
+          >
+            {t("common.cancel")}
+          </button>
+          <button
+            class="rounded-full border border-slate-300 px-4 py-2 text-sm hover:bg-slate-50"
+            onclick={downloadBackup}
+          >
+            {t("backup.downloadFirst")}
+          </button>
+          <button
+            class="rounded-full bg-rose-600 px-4 py-2 text-sm font-medium text-white hover:bg-rose-700"
+            onclick={restoreBackup}
+          >
+            {t("backup.replace")}
+          </button>
+        </div>
+      </div>
+    </div>
+  {/if}
 
   {#if previewOpen}
     <HalloweenPreview onclose={() => (previewOpen = false)} />
