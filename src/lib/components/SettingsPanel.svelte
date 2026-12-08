@@ -8,6 +8,7 @@
    * to it.
    */
 
+  import { backupReminder } from "$lib/classes/backupReminder.svelte";
   import { classes } from "$lib/classes/classes.svelte";
   import {
     parseProgressFile,
@@ -33,6 +34,7 @@
     type LoudResponse,
     type VolumeGoalPreset,
   } from "$lib/settings/settings.svelte";
+  import { today } from "$lib/today.svelte";
   import Calibration from "./Calibration.svelte";
   import HalloweenPreview from "./HalloweenPreview.svelte";
   import LevelMeter from "./LevelMeter.svelte";
@@ -58,6 +60,21 @@
   let backupError = $state<UiKey | null>(null);
   /** A backup the teacher chose, waiting for them to confirm. */
   let restoring = $state<{ name: string; file: ProgressFile } | null>(null);
+
+  let backupSection = $state<HTMLElement>();
+
+  /** The reminder has done its job once the buttons have been on screen. */
+  function seenWhenVisible(node: HTMLElement) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting))
+          backupReminder.markSeen(today.day);
+      },
+      { threshold: 1 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }
 
   function focus(node: HTMLElement) {
     node.focus();
@@ -130,6 +147,25 @@
         onclick={onclose}>{t("common.close")}</button
       >
     </div>
+
+    {#if backupReminder.due(today.day)}
+      <div
+        class="mt-4 flex items-center gap-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900"
+      >
+        <span
+          class="size-2.5 shrink-0 rounded-full bg-amber-500"
+          aria-hidden="true"
+        ></span>
+        <p class="flex-1">{t("backup.reminder")}</p>
+        <button
+          class="shrink-0 rounded-md border border-amber-400 bg-white px-3 py-1 font-medium hover:bg-amber-100"
+          onclick={() =>
+            backupSection?.scrollIntoView({ behavior: "smooth", block: "end" })}
+        >
+          {t("backup.reminderShow")}
+        </button>
+      </div>
+    {/if}
 
     <section class="mt-6 space-y-3">
       <h2 class="text-sm font-semibold tracking-wide text-slate-500 uppercase">
@@ -366,12 +402,12 @@
       {/if}
     </section>
 
-    <section class="mt-6 space-y-3">
+    <section class="mt-6 space-y-3" bind:this={backupSection}>
       <h2 class="text-sm font-semibold tracking-wide text-slate-500 uppercase">
         {t("backup.title")}
       </h2>
       <p class="text-sm text-slate-600">{t("backup.hint")}</p>
-      <div class="flex flex-wrap gap-2">
+      <div class="flex flex-wrap gap-2" {@attach seenWhenVisible}>
         <button
           class="rounded-md border border-slate-400 px-3 py-1.5 text-sm font-medium hover:bg-slate-50"
           onclick={downloadBackup}

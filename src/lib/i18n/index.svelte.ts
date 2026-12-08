@@ -193,6 +193,10 @@ const en = {
       "Restoring replaces the classes in this browser and everything they have collected. A class that is not in the backup is deleted.",
     "backup.downloadFirst": "Download current progress first",
     "backup.replace": "Replace and reload",
+    "backup.reminder":
+      "The holiday break is coming. Download a backup of your classes before you go.",
+    "backup.reminderShow": "Show me",
+    "backup.reminderFlag": "Back up before the break",
     "settings.savedNote":
       "Settings are saved on this computer only. Microphone audio never leaves the device.",
     "goal.silent.label": "Silent",
@@ -865,6 +869,10 @@ const es = {
       "Al restaurar se reemplazan las clases de este navegador y todo lo que han reunido. Las clases que no estén en la copia se eliminan.",
     "backup.downloadFirst": "Descargar primero el progreso actual",
     "backup.replace": "Reemplazar y recargar",
+    "backup.reminder":
+      "Se acercan las vacaciones. Descarga una copia de tus clases antes de irte.",
+    "backup.reminderShow": "Ver",
+    "backup.reminderFlag": "Guarda una copia antes de las vacaciones",
     "settings.savedNote":
       "Los ajustes se guardan solo en esta computadora. El sonido del micrófono nunca sale del dispositivo.",
     "goal.silent.label": "Silencio",
@@ -1508,6 +1516,10 @@ const fr = {
       "La restauration remplace les classes de ce navigateur et tout ce qu’elles ont réuni. Une classe absente de la sauvegarde est supprimée.",
     "backup.downloadFirst": "Télécharger d’abord la progression actuelle",
     "backup.replace": "Remplacer et recharger",
+    "backup.reminder":
+      "Les vacances approchent. Téléchargez une sauvegarde de vos classes avant de partir.",
+    "backup.reminderShow": "Voir",
+    "backup.reminderFlag": "Sauvegardez avant les vacances",
     "settings.savedNote":
       "Les réglages sont enregistrés sur cet ordinateur uniquement. Le son du micro ne quitte jamais l’appareil.",
     "goal.silent.label": "Silence",

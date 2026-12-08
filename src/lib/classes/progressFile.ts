@@ -108,3 +108,12 @@ export function progressFileName(now: Date): string {
   const pad = (value: number) => String(value).padStart(2, "0");
   return `shy-safari-backup-${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}.json`;
 }
+
+/**
+ * The year whose pre-holiday backup reminder is due on `day` (a local
+ * `YYYY-MM-DD`), or null outside the first of December to Christmas Day.
+ */
+export function backupReminderYear(day: string | null): string | null {
+  const match = /^(\d{4})-12-(\d{2})$/.exec(day ?? "");
+  return match && Number(match[2]) <= 25 ? match[1] : null;
+}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import type { ClassList } from "./classList";
 import {
+  backupReminderYear,
   buildProgressFile,
   parseProgressFile,
   parseSightings,
@@ -91,5 +92,20 @@ describe("a progress file", () => {
 describe("progressFileName", () => {
   it("carries the day it was made", () => {
     expect(progressFileName(now)).toBe("shy-safari-backup-2026-12-08.json");
+  });
+});
+
+describe("backupReminderYear", () => {
+  it("is due from the first of December to Christmas Day", () => {
+    expect(backupReminderYear("2026-12-01")).toBe("2026");
+    expect(backupReminderYear("2026-12-25")).toBe("2026");
+    expect(backupReminderYear("2027-12-08")).toBe("2027");
+  });
+
+  it("is not due the rest of the year, or before the day is known", () => {
+    expect(backupReminderYear("2026-11-30")).toBeNull();
+    expect(backupReminderYear("2026-12-26")).toBeNull();
+    expect(backupReminderYear("2027-01-02")).toBeNull();
+    expect(backupReminderYear(null)).toBeNull();
   });
 });
