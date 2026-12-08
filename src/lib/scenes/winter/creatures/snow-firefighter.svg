@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="13 11 106 189.5">
+<ellipse cx="66" cy="196" rx="38" ry="4.5" fill="#2b2b3a" opacity=".22"/>
+<circle cx="66" cy="160" r="36" fill="#ffffff"/>
+<circle cx="66" cy="152" r="3.8" fill="#2b2b3a"/><circle cx="66" cy="168" r="3.8" fill="#2b2b3a"/>
+<path d="M42 84C50 80 82 80 90 84C97 96 101 112 102 128C102.6 133 100 136 96 136C78 139 54 139 36 136C32 136 29.4 133 30 128C31 112 35 96 42 84Z" fill="#b9875a"/>
+<path d="M32.4 109C52 113.6 80 113.6 99.6 109L101 118C80 122.6 52 122.6 31 118Z" fill="#ffd166"/>
+<path d="M30.2 127C52 131.6 80 131.6 101.8 127C102.8 132 100 136 96 136C78 139 54 139 36 136C32 136 29.2 132 30.2 127Z" fill="#ffd166"/>
+<path d="M64 82L68 82L68 138L64 138Z" fill="#2b2b3a" opacity=".28"/>
+<path d="M43 80C52 86.6 80 86.6 89 80C92 82 92.6 87 90 89.6C80 95 52 95 42 89.6C39.4 87 40 82 43 80Z" fill="#ef476f"/>
+<g class="part-arms" style="transform-box:fill-box;transform-origin:100% 0%">
+<path d="M38.3 90.1L19.3 112.1L30.7 121.9L49.7 99.9Z" fill="#b9875a"/><circle cx="44" cy="95" r="7.5" fill="#b9875a"/><circle cx="25" cy="117" r="7.5" fill="#b9875a"/><circle cx="22" cy="121" r="8.5" fill="#ef476f"/>
+</g>
+<circle cx="66" cy="58" r="25" fill="#ffffff"/>
+<circle cx="56" cy="60" r="4.4" fill="#2b2b3a"/><circle cx="54.7" cy="58.6" r="1.3" fill="#ffffff"/><circle cx="76" cy="60" r="4.4" fill="#2b2b3a"/><circle cx="74.7" cy="58.6" r="1.3" fill="#ffffff"/><ellipse cx="50" cy="69.5" rx="4.4" ry="2.8" fill="#ff7a8a" opacity=".55"/><ellipse cx="82" cy="69.5" rx="4.4" ry="2.8" fill="#ff7a8a" opacity=".55"/><path d="M60 74.4Q66 80.4 72 74.4Q66 83 60 74.4Z" fill="#2b2b3a"/><path d="M62 67A4 4 0 0 1 69.4 64.9Q72.6 68.6 73.6 71.2Q73.9 72.5 72.6 72.5Q67 72.2 63.6 70.2Q62.2 69 62 67Z" fill="#ff9f5a"/>
+<path d="M26 44C40 36 92 36 106 44C109.6 46.4 108.6 51.6 104.6 51.4C92 45.6 40 45.6 27.4 51.4C23.4 51.6 22.4 46.4 26 44Z" fill="#ef476f"/><path d="M40 42C38 24 50 11 66 11C82 11 94 24 92 42C80 38.6 52 38.6 40 42Z" fill="#ef476f"/><path d="M57 22C60 20 72 20 75 22C76 29 74 35 66 39.6C58 35 56 29 57 22Z" fill="#ffd166"/>
+<g class="part-arms" style="transform-box:fill-box;transform-origin:0% 0%">
+<path d="M82.3 99.9L101.3 121.9L112.7 112.1L93.7 90.1Z" fill="#b9875a"/><circle cx="88" cy="95" r="7.5" fill="#b9875a"/><circle cx="107" cy="117" r="7.5" fill="#b9875a"/><circle cx="110" cy="121" r="8.5" fill="#ef476f"/>
+</g>
+</svg>
