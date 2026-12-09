@@ -64,6 +64,7 @@ import { SPACE_ROSTER } from "./space/roster";
 import WinterAmbient from "./winter/AmbientLife.svelte";
 import * as winterArt from "./winter/artwork";
 import { isOpen as winterIsOpen } from "./winter/calendar";
+import { drawSnowperson, everyone } from "./winter/arrivals";
 import winterIcon from "./winter/icon.svg";
 import { WINTER_NOTE } from "./winter/note";
 import { WINTER_ROSTER } from "./winter/roster";
@@ -282,6 +283,8 @@ export const SCENES: Record<SceneId, SceneDef> = {
     note: WINTER_NOTE,
     openOn: winterIsOpen,
     isNew: true,
+    // Steered towards the full set, since the square closes (fullSet.ts).
+    arrivals: { available: everyone, draw: drawSnowperson },
   },
   halloween: {
     id: "halloween",
