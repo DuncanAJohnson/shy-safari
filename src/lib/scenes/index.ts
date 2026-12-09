@@ -61,6 +61,12 @@ import * as spaceArt from "./space/artwork";
 import spaceIcon from "./space/icon.svg";
 import { SPACE_NOTE } from "./space/note";
 import { SPACE_ROSTER } from "./space/roster";
+import WinterAmbient from "./winter/AmbientLife.svelte";
+import * as winterArt from "./winter/artwork";
+import { isOpen as winterIsOpen } from "./winter/calendar";
+import winterIcon from "./winter/icon.svg";
+import { WINTER_NOTE } from "./winter/note";
+import { WINTER_ROSTER } from "./winter/roster";
 import type { Arrivals, CreatureDef, SceneId } from "./types";
 
 export type { SceneId };
@@ -259,6 +265,22 @@ export const SCENES: Record<SceneId, SceneDef> = {
     departure: "run",
     whilePaused: "listen",
     note: MYTHICAL_NOTE,
+    isNew: true,
+  },
+  winter: {
+    id: "winter",
+    icon: winterIcon,
+    roster: WINTER_ROSTER,
+    creatureArt: winterArt.CREATURE_ART,
+    listeningArt: winterArt.LISTENING_ART,
+    ambientArt: winterArt.AMBIENT_ART,
+    Ambient: WinterAmbient,
+    depthFade: false,
+    departure: "run",
+    // The snow people already face the class, so they just stop.
+    whilePaused: "listen",
+    note: WINTER_NOTE,
+    openOn: winterIsOpen,
     isNew: true,
   },
   halloween: {

@@ -15,6 +15,7 @@
   import SettingsPanel from "$lib/components/SettingsPanel.svelte";
   import Timer from "$lib/components/Timer.svelte";
   import BrandChip from "$lib/components/BrandChip.svelte";
+  import HemisphereToggle from "$lib/components/HemisphereToggle.svelte";
   import LanguagePicker from "$lib/components/LanguagePicker.svelte";
   import PageMeta from "$lib/components/PageMeta.svelte";
   import InfoDrawer, { FAQ_IDS } from "$lib/components/InfoDrawer.svelte";
@@ -120,6 +121,14 @@
    */
   const topBarVisible = $derived(
     controlsVisible || !app.listening || classMenuOpen || sceneMenuOpen,
+  );
+
+  /**
+   * A panel or dialog is up over the Scene. The corner buttons beneath it
+   * are out of reach until it closes, for the keyboard as well as the mouse.
+   */
+  const modalOpen = $derived(
+    settingsOpen || collectionOpen || classesOpen || infoOpen || app.blocked,
   );
 
   /**
@@ -575,17 +584,27 @@
         visible={controlsVisible || settingsOpen || collectionOpen}
         onopensettings={() => (settingsOpen = true)}
       />
+    {/if}
 
-      <!-- Bottom right: which Scene is on screen, and every animal the class
-         has spotted. Mirrors the help button, and like it sits above the
-         control bar on a phone. -->
-      <div
-        class="safe-edges pointer-events-none absolute right-0 bottom-0 z-40 p-4 transition-opacity duration-300 max-sm:bottom-16"
-        class:opacity-0={!topBarVisible}
-        aria-hidden={!topBarVisible}
-        inert={!topBarVisible}
-      >
-        <div class="pointer-events-auto flex gap-2">
+    <!-- Bottom right: the hemisphere switch, for a Scene that has a southern
+       look, and during a Session which Scene is on screen and every animal
+       the class has spotted. Mirrors the help button, and like it sits
+       above the control bar on a phone. -->
+    <div
+      class="safe-edges pointer-events-none absolute right-0 bottom-0 z-40 p-4 transition-opacity duration-300 {app.listening
+        ? 'max-sm:bottom-16'
+        : ''}"
+      class:opacity-0={!topBarVisible}
+      aria-hidden={!topBarVisible || modalOpen}
+      inert={!topBarVisible || modalOpen}
+    >
+      <div class="pointer-events-auto flex gap-2">
+        <!-- Not on the start card: it is a dialog, and the Scene behind it
+             is not yet the teacher's to change. -->
+        {#if app.listening && "backdrop-south" in app.scene.ambientArt}
+          <HemisphereToggle />
+        {/if}
+        {#if app.listening}
           <ScenePicker {app} bind:open={sceneMenuOpen} />
           <button
             class="grid size-11 place-items-center rounded-full bg-white/95 text-slate-700 shadow-lg hover:bg-white"
@@ -608,9 +627,9 @@
               />
             </svg>
           </button>
-        </div>
+        {/if}
       </div>
-    {/if}
+    </div>
 
     {#if floatError}
       <p

@@ -13,6 +13,7 @@
   import type { SceneDef } from "$lib/scenes";
   import type { CreatureInstance } from "$lib/session/session.svelte";
   import { welcomeFor } from "$lib/scenes/welcome";
+  import { settings } from "$lib/settings/settings.svelte";
   import Creature from "./Creature.svelte";
   import HollowSign from "./HollowSign.svelte";
 
@@ -53,6 +54,14 @@
   const welcome = $derived(
     welcomeFor(scene.welcomes, creatures, newestId, fleeing),
   );
+
+  /**
+   * A Scene that follows the season has a second backdrop for the southern
+   * hemisphere, where December is summer (`winter/ambient/backdrop-south`).
+   */
+  const south = $derived(
+    settings.hemisphere === "south" && "backdrop-south" in scene.ambientArt,
+  );
 </script>
 
 <div
@@ -62,6 +71,7 @@
   data-frozen={frozen}
   data-scares={scares}
   data-welcome={welcome}
+  data-hemisphere={south ? "south" : undefined}
 >
   <!--
     The whole landscape in one piece of artwork. It sits inside the container
@@ -70,7 +80,9 @@
   -->
   <div class="backdrop absolute inset-y-0">
     <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-    {@html scene.ambientArt.backdrop}
+    {@html south
+      ? scene.ambientArt["backdrop-south"]
+      : scene.ambientArt.backdrop}
   </div>
 
   <scene.Ambient />

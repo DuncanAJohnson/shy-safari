@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><clipPath id="icon-winter-tile"><rect width="48" height="48" rx="11"/></clipPath></defs>
+  <g clip-path="url(#icon-winter-tile)">
+    <rect width="48" height="48" fill="#4a4688"/>
+    <path d="M0 24h48v6H0Z" fill="#c9a3c4"/>
+    <path d="M0 29c12-3 30-3 48 0v19H0Z" fill="#c7d5e8"/>
+    <circle cx="8" cy="9" r="1.4" fill="#ffffff"/><circle cx="40" cy="7" r="1.6" fill="#ffffff"/><circle cx="36" cy="18" r="1.2" fill="#ffffff"/><circle cx="12" cy="20" r="1.2" fill="#ffffff"/>
+    <ellipse cx="24" cy="45" rx="11" ry="2" fill="#2b2b3a" opacity=".22"/>
+    <circle cx="24" cy="35" r="10" fill="#ffffff"/>
+    <circle cx="24" cy="19.5" r="7.5" fill="#ffffff"/>
+    <path d="M16 25.5c5 2.6 11 2.6 16 0c1.4 1.4 1.4 3.4 0 4.6c-5 2.4-11 2.4-16 0c-1.4-1.2-1.4-3.2 0-4.6Z" fill="#ef476f"/>
+    <path d="M16.6 16.5C16 10 19.6 6.5 24 6.5s8 3.500 7.400 10c-4.600-1.600-10.200-1.600-14.800 0Z" fill="#4ecdc4"/>
+    <path d="M15.800 15c5-2 11.400-2 16.400 0a1.700 1.700 0 0 1-.6 3.200c-4.800-1.600-10.400-1.600-15.200 0a1.700 1.700 0 0 1-.6-3.200Z" fill="#ffd166"/>
+    <circle cx="24" cy="6" r="2.800" fill="#ffd166"/>
+    <circle cx="21" cy="20" r="1.500" fill="#2b2b3a"/><circle cx="27" cy="20" r="1.500" fill="#2b2b3a"/>
+    <circle cx="24.400" cy="22.600" r="1.500" fill="#ff9f5a"/>
+    <circle cx="24" cy="33" r="1.300" fill="#2b2b3a"/><circle cx="24" cy="38" r="1.300" fill="#2b2b3a"/>
+  </g>
+</svg>

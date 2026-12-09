@@ -15,6 +15,7 @@ export type SceneId =
   | "jungle"
   | "arctic"
   | "mythical"
+  | "winter"
   | "halloween";
 
 export const SCENE_IDS: SceneId[] = [
@@ -26,6 +27,8 @@ export const SCENE_IDS: SceneId[] = [
   "jungle",
   "arctic",
   "mythical",
+  // Only on offer over the winter holidays (`scenes/winter/calendar.ts`).
+  "winter",
   // Only on offer for a few weeks a year (`scenes/halloween/calendar.ts`).
   "halloween",
 ];

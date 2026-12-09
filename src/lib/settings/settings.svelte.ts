@@ -23,6 +23,12 @@ export type LoudResponse = "flee" | "pause";
  * only the ones on screen right now (so it drops when one Runs Away).
  */
 export type CounterMode = "arrived" | "present";
+/**
+ * Which half of the world the class is in, for the one Scene that follows
+ * the season: Snowdrift Square is snowy dusk in the north and a sunny
+ * summer day, sunglasses and all, in the south.
+ */
+export type Hemisphere = "north" | "south";
 
 export const VOLUME_GOAL_PRESETS: Record<
   Exclude<VolumeGoalPreset, "custom">,
@@ -62,6 +68,7 @@ interface StoredSettings {
   /** Keep a count of the Creatures that have arrived up over the Scene. */
   showCounter: boolean;
   counterMode: CounterMode;
+  hemisphere: Hemisphere;
 }
 
 const DEFAULTS: StoredSettings = {
@@ -76,6 +83,7 @@ const DEFAULTS: StoredSettings = {
   showMeter: false,
   showCounter: false,
   counterMode: "arrived",
+  hemisphere: "north",
 };
 
 function read(): StoredSettings {
@@ -216,6 +224,15 @@ class Settings {
 
   set loudResponse(value: LoudResponse) {
     this.#stored = { ...this.#stored, loudResponse: value };
+    this.#save();
+  }
+
+  get hemisphere() {
+    return this.#stored.hemisphere;
+  }
+
+  set hemisphere(value: Hemisphere) {
+    this.#stored = { ...this.#stored, hemisphere: value };
     this.#save();
   }
 
