@@ -166,9 +166,27 @@ html[data-scene="winter"]:not(:has(.scene-stage)) body {
   filter: saturate(0.88) brightness(1.01);
 }
 
+/* Snow Reader's book and mittens. The twig arms sway on the shoulders
+   (part-arms, rotate -7deg to 7deg); this moves what they hold by the same
+   amount as the twigs' lower ends, so hands, book and arms travel together. */
+@keyframes winter-held {
+  0%,
+  100% {
+    transform: translateX(2.1px) rotate(2.4deg);
+  }
+  50% {
+    transform: translateX(-2.1px) rotate(-2.4deg);
+  }
+}
+
+.creature .part-held {
+  animation: winter-held 2000ms ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .winter-snow,
-  .winter-sun {
+  .winter-sun,
+  .creature .part-held {
     animation: none;
   }
 }
