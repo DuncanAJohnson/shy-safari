@@ -246,11 +246,15 @@
                       ? 'border-amber-300 bg-amber-50'
                       : 'border-slate-200'}"
                   >
+                    <!-- Snowpeople are white, and would be lost on a white card. -->
                     <div
-                      class="flex h-12 w-full items-center justify-center"
-                      class:unseen={count === 0}
+                      class="flex h-12 w-full items-center justify-center {sceneId ===
+                      'winter'
+                        ? 'rounded-md bg-slate-200 p-0.5'
+                        : ''}"
                     >
                       <img
+                        class:unseen={count === 0}
                         src={artUrl(
                           `${sceneId}/${def.slug}${shades ? "/shades" : ""}`,
                           shades
