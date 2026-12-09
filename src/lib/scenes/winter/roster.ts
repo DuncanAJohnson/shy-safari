@@ -3,8 +3,7 @@
  *
  * A town park on a snowy evening, where the town's snowpeople come out
  * while the room is quiet. Twelve in all, each dressed as something
- * different, and all on offer from the first day
- * (docs/snowdrift-square-plan.md).
+ * different, and all on offer from the first day.
  *
  * Slugs match the SVG filenames in `./creatures/`, and are unique across
  * every Scene. `width` is against a 1920px-wide Scene. The snowpeople face
