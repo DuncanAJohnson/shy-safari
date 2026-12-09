@@ -1,8 +1,10 @@
 import { describe, expect, it } from "bun:test";
 import type { ClassList } from "./classList";
 import {
+  RESTORE_UNDO_MS,
   backupReminderYear,
   buildProgressFile,
+  canUndoRestore,
   parseProgressFile,
   parseSightings,
   progressFileName,
@@ -107,5 +109,19 @@ describe("backupReminderYear", () => {
     expect(backupReminderYear("2026-12-26")).toBeNull();
     expect(backupReminderYear("2027-01-02")).toBeNull();
     expect(backupReminderYear(null)).toBeNull();
+  });
+});
+
+describe("canUndoRestore", () => {
+  it("is open for a little while after a restore", () => {
+    expect(canUndoRestore(1_000, 1_000)).toBe(true);
+    expect(canUndoRestore(1_000, 1_000 + RESTORE_UNDO_MS - 1)).toBe(true);
+  });
+
+  it("closes after that, and was never open without a restore", () => {
+    expect(canUndoRestore(1_000, 1_000 + RESTORE_UNDO_MS)).toBe(false);
+    expect(canUndoRestore(1_000, 999)).toBe(false);
+    expect(canUndoRestore(null, 1_000)).toBe(false);
+    expect(canUndoRestore(1_000, null)).toBe(false);
   });
 });

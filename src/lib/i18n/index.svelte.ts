@@ -187,12 +187,15 @@ const en = {
     "backup.failed":
       "The backup could not be restored. Nothing in this browser was changed.",
     "backup.restoreTitle": "Restore this backup?",
-    "backup.restoreFile": "{file}, made on {date}.",
-    "backup.restoreClasses": "Classes in it: {names}.",
+    "backup.restoreMade": "Made on {date}",
+    "backup.restoreClasses": "Classes in this backup",
     "backup.restoreWarning":
       "Restoring replaces the classes in this browser and everything they have collected. A class that is not in the backup is deleted.",
     "backup.downloadFirst": "Download current progress first",
     "backup.replace": "Replace and reload",
+    "backup.undo": "Undo restore",
+    "backup.undoHint":
+      "Bring back the classes you had before you restored the backup",
     "backup.reminder":
       "The holiday break is coming. Download a backup of your classes before you go.",
     "backup.reminderShow": "Show me",
@@ -863,12 +866,15 @@ const es = {
     "backup.failed":
       "No se pudo restaurar la copia. No se cambió nada en este navegador.",
     "backup.restoreTitle": "¿Restaurar esta copia?",
-    "backup.restoreFile": "{file}, creada el {date}.",
-    "backup.restoreClasses": "Clases que contiene: {names}.",
+    "backup.restoreMade": "Creada el {date}",
+    "backup.restoreClasses": "Clases en esta copia",
     "backup.restoreWarning":
       "Al restaurar se reemplazan las clases de este navegador y todo lo que han reunido. Las clases que no estén en la copia se eliminan.",
     "backup.downloadFirst": "Descargar primero el progreso actual",
     "backup.replace": "Reemplazar y recargar",
+    "backup.undo": "Deshacer restauración",
+    "backup.undoHint":
+      "Recupera las clases que tenías antes de restaurar la copia",
     "backup.reminder":
       "Se acercan las vacaciones. Descarga una copia de tus clases antes de irte.",
     "backup.reminderShow": "Ver",
@@ -1510,12 +1516,15 @@ const fr = {
     "backup.failed":
       "La sauvegarde n’a pas pu être restaurée. Rien n’a été modifié dans ce navigateur.",
     "backup.restoreTitle": "Restaurer cette sauvegarde ?",
-    "backup.restoreFile": "{file}, créée le {date}.",
-    "backup.restoreClasses": "Classes qu’elle contient : {names}.",
+    "backup.restoreMade": "Créée le {date}",
+    "backup.restoreClasses": "Classes dans cette sauvegarde",
     "backup.restoreWarning":
       "La restauration remplace les classes de ce navigateur et tout ce qu’elles ont réuni. Une classe absente de la sauvegarde est supprimée.",
     "backup.downloadFirst": "Télécharger d’abord la progression actuelle",
     "backup.replace": "Remplacer et recharger",
+    "backup.undo": "Annuler la restauration",
+    "backup.undoHint":
+      "Retrouvez les classes que vous aviez avant de restaurer la sauvegarde",
     "backup.reminder":
       "Les vacances approchent. Téléchargez une sauvegarde de vos classes avant de partir.",
     "backup.reminderShow": "Voir",

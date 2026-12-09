@@ -24,11 +24,55 @@ import {
 } from "./classList";
 import {
   buildProgressFile,
+  canUndoRestore,
   parseSightings,
   type ProgressFile,
 } from "./progressFile";
 
 const STORAGE_KEY = "class-noise-level:classes";
+
+/**
+ * Everything the Classes kept just before the last restore, so it can be
+ * taken back for a little while (`RESTORE_UNDO_MS`). Unlike a backup this is
+ * the lot, Notes and Timers included: undoing must leave no trace.
+ */
+const UNDO_KEY = "class-noise-level:restore-undo";
+const ALL_CLASSES = "class-noise-level:class:";
+
+interface RestoreUndo {
+  at: number;
+  keys: Record<string, string>;
+}
+
+/** Every key the Classes own: the list itself, and all each one kept. */
+function classKeys(): string[] {
+  return Array.from({ length: localStorage.length }, (_, index) =>
+    localStorage.key(index),
+  ).filter(
+    (key): key is string =>
+      key === STORAGE_KEY || Boolean(key?.startsWith(ALL_CLASSES)),
+  );
+}
+
+function loadUndo(): RestoreUndo | null {
+  if (!browser) return null;
+  try {
+    const saved = JSON.parse(localStorage.getItem(UNDO_KEY) ?? "null");
+    if (
+      saved &&
+      typeof saved.at === "number" &&
+      saved.keys &&
+      typeof saved.keys === "object" &&
+      canUndoRestore(saved.at, Date.now())
+    )
+      return saved;
+    // Too old to offer: no reason to keep a copy of everything around.
+    localStorage.removeItem(UNDO_KEY);
+  } catch {
+    // Nothing was kept.
+  }
+  return null;
+}
 
 function prefix(classId: string) {
   return `class-noise-level:class:${classId}:`;
@@ -75,6 +119,7 @@ function load(): ClassList {
 
 class Classes {
   #list = $state<ClassList>(load());
+  #restoredAt = $state<number | null>(loadUndo()?.at ?? null);
 
   get all() {
     return this.#list.classes;
@@ -138,7 +183,19 @@ class Classes {
    */
   restoreProgress(file: ProgressFile): boolean {
     if (!browser) return false;
-    const writes: [key: string, value: string][] = [
+    const writes: [key: string, value: string][] = [];
+    try {
+      const undo: RestoreUndo = {
+        at: Date.now(),
+        keys: Object.fromEntries(
+          classKeys().map((key) => [key, localStorage.getItem(key) ?? ""]),
+        ),
+      };
+      writes.push([UNDO_KEY, JSON.stringify(undo)]);
+    } catch {
+      return false;
+    }
+    writes.push(
       [
         STORAGE_KEY,
         JSON.stringify({
@@ -150,7 +207,7 @@ class Classes {
         prefix(id) + "sightings",
         JSON.stringify(sightings),
       ]),
-    ];
+    );
     const before: [key: string, value: string | null][] = [];
     try {
       for (const [key] of writes) before.push([key, localStorage.getItem(key)]);
@@ -171,6 +228,33 @@ class Classes {
       if (!kept.has(id)) this.#forget(id);
     }
     return true;
+  }
+
+  /** Whether the last restore can still be taken back, at this moment. */
+  canUndoRestore(now: Date | null): boolean {
+    return canUndoRestore(this.#restoredAt, now?.getTime() ?? null);
+  }
+
+  /**
+   * Put back everything the Classes kept before the last restore. False
+   * means it was too late or could not be read, and nothing was changed.
+   * As with a restore, the page must reload afterwards.
+   */
+  undoRestore(): boolean {
+    if (!browser) return false;
+    const undo = loadUndo();
+    this.#restoredAt = null;
+    if (!undo) return false;
+    try {
+      for (const key of classKeys()) localStorage.removeItem(key);
+      for (const [key, value] of Object.entries(undo.keys)) {
+        localStorage.setItem(key, value);
+      }
+      localStorage.removeItem(UNDO_KEY);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   #forget(id: string) {

@@ -117,3 +117,16 @@ export function backupReminderYear(day: string | null): string | null {
   const match = /^(\d{4})-12-(\d{2})$/.exec(day ?? "");
   return match && Number(match[2]) <= 25 ? match[1] : null;
 }
+
+/** How long after a restore the teacher can still take it back. */
+export const RESTORE_UNDO_MS = 10 * 60_000;
+
+/** Whether a restore made at `restoredAt` can still be undone at `now`. */
+export function canUndoRestore(
+  restoredAt: number | null,
+  now: number | null,
+): boolean {
+  if (restoredAt === null || now === null) return false;
+  // A clock set back since then must not keep the offer open for ever.
+  return now >= restoredAt && now - restoredAt < RESTORE_UNDO_MS;
+}

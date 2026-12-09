@@ -22,6 +22,7 @@
   import PausedPill from "$lib/components/PausedPill.svelte";
   import { drawFramesFrom } from "$lib/frames";
   import { current, t, tIn } from "$lib/i18n/index.svelte";
+  import { today } from "$lib/today.svelte";
   import {
     copyStyles,
     documentPictureInPicture,
@@ -348,6 +349,28 @@
           bind:open={classMenuOpen}
           onedit={() => (classesOpen = true)}
         />
+        {#if classes.canUndoRestore(today.now)}
+          <!-- For a little while after restoring a backup: take it back. -->
+          <button
+            class="flex h-11 shrink-0 items-center gap-2 rounded-full bg-white/95 px-4 text-sm font-medium text-slate-700 shadow-lg hover:bg-white"
+            title={t("backup.undoHint")}
+            onclick={() => classes.undoRestore() && location.reload()}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="size-4 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+            </svg>
+            <span class="max-sm:sr-only">{t("backup.undo")}</span>
+          </button>
+        {/if}
       </div>
       <div class="pointer-events-auto flex shrink-0 gap-2">
         <!-- Only once listening: neither the Timer nor a Note is shown over

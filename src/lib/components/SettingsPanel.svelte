@@ -57,18 +57,30 @@
   let previewOpen = $state(false);
 
   let filePicker = $state<HTMLInputElement>();
+  let restoreButton = $state<HTMLButtonElement>();
   let backupError = $state<UiKey | null>(null);
   /** A backup the teacher chose, waiting for them to confirm. */
   let restoring = $state<{ name: string; file: ProgressFile } | null>(null);
 
   let panel = $state<HTMLElement>();
   let downloadButton = $state<HTMLButtonElement>();
-  /** "Show me" was pressed: the Download button stands out until it is used. */
+  /** "Show me" was pressed: the Download button glows for a few seconds. */
   let pointingAtDownload = $state(false);
+  let pointingTimeout: ReturnType<typeof setTimeout> | undefined;
+  const POINTING_MS = 5_000;
+
+  function stopPointing() {
+    clearTimeout(pointingTimeout);
+    pointingAtDownload = false;
+  }
+
+  $effect(() => stopPointing);
 
   /** The backup is the last thing in the panel, so go all the way down. */
   function showBackup() {
+    clearTimeout(pointingTimeout);
     pointingAtDownload = true;
+    pointingTimeout = setTimeout(stopPointing, POINTING_MS);
     panel?.scrollTo({
       top: panel.scrollHeight,
       behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -96,7 +108,7 @@
   }
 
   function downloadBackup() {
-    pointingAtDownload = false;
+    stopPointing();
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(classes.exportProgress(), null, 2)], {
         type: "application/json",
@@ -135,7 +147,7 @@
 
   function cancelRestore() {
     restoring = null;
-    filePicker?.focus();
+    restoreButton?.focus();
   }
 </script>
 
@@ -426,26 +438,29 @@
       <div class="flex flex-wrap gap-2" {@attach seenWhenVisible}>
         <button
           bind:this={downloadButton}
-          class="rounded-md border px-3 py-1.5 text-sm font-medium transition-shadow {pointingAtDownload
-            ? 'border-amber-500 bg-amber-50 ring-4 ring-amber-300 hover:bg-amber-100'
-            : 'border-slate-400 hover:bg-slate-50'}"
+          class="rounded-md border border-slate-400 px-3 py-1.5 text-sm font-medium hover:bg-slate-50"
+          class:pointing={pointingAtDownload}
           onclick={downloadBackup}
         >
           {t("backup.download")}
         </button>
-        <!-- A label, so the button is the file picker itself. -->
-        <label
-          class="cursor-pointer rounded-md border border-slate-400 px-3 py-1.5 text-sm font-medium focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-slate-900 hover:bg-slate-50"
+        <!-- A real button that opens a hidden picker. A picker that is only
+             hidden from view takes the focus, and the browser scrolls the
+             whole page to bring it on screen. -->
+        <button
+          bind:this={restoreButton}
+          class="rounded-md border border-slate-400 px-3 py-1.5 text-sm font-medium hover:bg-slate-50"
+          onclick={() => filePicker?.click()}
         >
           {t("backup.restore")}
-          <input
-            bind:this={filePicker}
-            type="file"
-            accept=".json,application/json"
-            class="sr-only"
-            onchange={chooseBackup}
-          />
-        </label>
+        </button>
+        <input
+          bind:this={filePicker}
+          type="file"
+          accept=".json,application/json"
+          hidden
+          onchange={chooseBackup}
+        />
       </div>
       {#if backupError}
         <p class="text-sm text-rose-700" role="alert">{t(backupError)}</p>
@@ -467,11 +482,11 @@
         event.target === event.currentTarget && cancelRestore()}
     >
       <div
-        class="w-full max-w-sm rounded-xl bg-white p-6 shadow-xl"
+        class="flex max-h-full w-full max-w-md flex-col overflow-y-auto rounded-xl bg-white p-6 shadow-xl"
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="restore-backup-title"
-        aria-describedby="restore-backup-body"
+        aria-describedby="restore-backup-warning"
       >
         <h2
           id="restore-backup-title"
@@ -479,32 +494,81 @@
         >
           {t("backup.restoreTitle")}
         </h2>
-        <div
-          id="restore-backup-body"
-          class="mt-2 space-y-2 text-sm text-slate-600"
-        >
-          <p class="break-words">
-            {#if isNaN(made.getTime())}
-              {restoring.name}
-            {:else}
-              {t("backup.restoreFile", {
-                file: restoring.name,
-                date: made.toLocaleDateString(current().locale, {
-                  dateStyle: "long",
-                }),
-              })}
-            {/if}
+
+        <!-- What is in the file, so the teacher can tell it is the right one. -->
+        <div class="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <div class="flex items-center gap-3">
+            <svg
+              viewBox="0 0 24 24"
+              class="size-8 shrink-0 text-slate-400"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"
+              />
+            </svg>
+            <div class="min-w-0">
+              <p
+                class="truncate text-sm font-medium text-slate-900"
+                title={restoring.name}
+              >
+                {restoring.name}
+              </p>
+              {#if !isNaN(made.getTime())}
+                <p class="text-xs text-slate-500">
+                  {t("backup.restoreMade", {
+                    date: made.toLocaleDateString(current().locale, {
+                      dateStyle: "long",
+                    }),
+                  })}
+                </p>
+              {/if}
+            </div>
+          </div>
+          <p
+            class="mt-3 text-xs font-semibold tracking-wide text-slate-500 uppercase"
+          >
+            {t("backup.restoreClasses")}
           </p>
-          <p class="break-words">
-            {t("backup.restoreClasses", {
-              names: restoring.file.classes
-                .map((info) => className(info.name))
-                .join(", "),
-            })}
-          </p>
-          <p>{t("backup.restoreWarning")}</p>
+          <ul class="mt-1.5 flex max-h-28 flex-wrap gap-1.5 overflow-y-auto">
+            {#each restoring.file.classes as info (info.id)}
+              <li
+                class="max-w-full truncate rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-sm text-slate-700"
+              >
+                {className(info.name)}
+              </li>
+            {/each}
+          </ul>
         </div>
-        <div class="mt-5 flex flex-wrap justify-end gap-2">
+
+        <p id="restore-backup-warning" class="mt-4 text-sm text-slate-600">
+          {t("backup.restoreWarning")}
+        </p>
+        <button
+          class="mt-2 flex items-center gap-1.5 self-start rounded-md text-sm font-medium text-slate-900 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-900"
+          onclick={downloadBackup}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            class="size-4 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+          </svg>
+          {t("backup.downloadFirst")}
+        </button>
+
+        <div class="mt-6 grid grid-cols-2 gap-2">
           <!-- Focused first, so a stray Enter keeps what is here. -->
           <button
             class="rounded-full border border-slate-300 px-4 py-2 text-sm hover:bg-slate-50"
@@ -512,12 +576,6 @@
             {@attach focus}
           >
             {t("common.cancel")}
-          </button>
-          <button
-            class="rounded-full border border-slate-300 px-4 py-2 text-sm hover:bg-slate-50"
-            onclick={downloadBackup}
-          >
-            {t("backup.downloadFirst")}
           </button>
           <button
             class="rounded-full bg-rose-600 px-4 py-2 text-sm font-medium text-white hover:bg-rose-700"
@@ -534,3 +592,30 @@
     <HalloweenPreview onclose={() => (previewOpen = false)} />
   {/if}
 </div>
+
+<style>
+  /* "Show me" points at the Download button: a soft amber glow that breathes
+     for five seconds (POINTING_MS) and is then gone. */
+  .pointing {
+    border-color: var(--color-amber-500);
+    background-color: var(--color-amber-50);
+    animation: pointing 1s ease-in-out 5;
+  }
+
+  @keyframes pointing {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(251 191 36 / 0);
+    }
+    50% {
+      box-shadow: 0 0 0 5px rgb(251 191 36 / 0.55);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pointing {
+      animation: none;
+      box-shadow: 0 0 0 3px rgb(251 191 36 / 0.55);
+    }
+  }
+</style>
