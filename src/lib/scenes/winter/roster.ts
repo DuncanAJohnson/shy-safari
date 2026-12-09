@@ -1,5 +1,5 @@
 /**
- * The Snowdrift Square Roster: every Creature that can appear in this Scene.
+ * The Snowdrift Roster: every Creature that can appear in this Scene.
  *
  * A town park on a snowy evening, where the town's snowpeople come out
  * while the room is quiet. Twelve in all, each dressed as something

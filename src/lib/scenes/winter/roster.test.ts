@@ -5,7 +5,7 @@ import { WINTER_ROSTER } from "./roster";
 
 // The files themselves are checked with every other Scene's, in
 // `scenes/artwork.test.ts`.
-describe("the Snowdrift Square Roster", () => {
+describe("the Snowdrift Roster", () => {
   it("has six Common, three Uncommon and three Rare snowpeople", () => {
     const count = (tier: string) =>
       WINTER_ROSTER.filter((def) => def.tier === tier).length;
@@ -40,7 +40,7 @@ describe("the Snowdrift Square Roster", () => {
   });
 });
 
-describe("when Snowdrift Square is open", () => {
+describe("when Snowdrift is open", () => {
   it("is closed before it opens and while the date is unknown", () => {
     expect(isOpen(null)).toBe(false);
     expect(isOpen("2026-12-07")).toBe(false);

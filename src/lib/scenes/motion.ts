@@ -38,15 +38,15 @@ export type MotionStyle =
   | "soar"
   /** Space: steady passes across the sky, like a spacecraft in orbit. */
   | "orbit"
-  /** Snowdrift Square fliers: a slow, upright wander kept to the top of the sky. */
+  /** Snowdrift fliers: a slow, upright wander kept to the top of the sky. */
   | "aloft"
   /** The same top of the sky, a little quicker and banking as it turns. */
   | "swoop"
-  /** Snowdrift Square: `graze`, kept to the open snow in front of the square. */
+  /** Snowdrift: `graze`, kept to the open snow in front of the square. */
   | "stroll"
-  /** Snowdrift Square: `trot`, kept to the same open snow. */
+  /** Snowdrift: `trot`, kept to the same open snow. */
   | "bustle"
-  /** Snowdrift Square: `hop`, kept to the same open snow. */
+  /** Snowdrift: `hop`, kept to the same open snow. */
   | "bounce"
   /** Space: long, fast, straight runs with no rests, like a meteor. */
   | "streak"
@@ -159,7 +159,7 @@ export const SAND_BOTTOM = 0.98;
 const PLAIN = { top: 0.62, bottom: 0.97 };
 
 /**
- * The open snow at the front of Snowdrift Square, as fractions of Scene
+ * The open snow at the front of Snowdrift, as fractions of Scene
  * height. It starts below the feet of the cabin and the lampposts (0.665 and
  * 0.672), so a snowperson is always in front of them and on the ground, and
  * never on the pond.

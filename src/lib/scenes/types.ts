@@ -78,7 +78,7 @@ export interface CreatureDef {
 /**
  * A Scene that decides for itself who may arrive and how the next one is
  * chosen, rather than rolling its whole Roster: Pumpkin Hollow, whose Roster
- * grows by the day (`scenes/halloween/arrivals.ts`), and Snowdrift Square,
+ * grows by the day (`scenes/halloween/arrivals.ts`), and Snowdrift,
  * which steers towards the full set before it closes
  * (`scenes/winter/arrivals.ts`). Every other Scene rolls.
  */

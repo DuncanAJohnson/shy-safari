@@ -66,7 +66,7 @@ const en = {
     "scene.arctic.hint": "Polar bears, seals and narwhals",
     "scene.mythical.name": "Mythical creatures",
     "scene.mythical.hint": "Unicorns, dragons and mermaids",
-    "scene.winter.name": "Snowdrift Square",
+    "scene.winter.name": "Snowdrift",
     "scene.winter.hint": "Snowpeople galore",
     "settings.hemisphere": "Where is your class?",
     "hemisphere.north.label": "Northern hemisphere",
@@ -506,7 +506,7 @@ const en = {
     "howling-wolf": "Howling wolf",
     "great-boo": "The Great Boo",
     "jack-o-lantern": "Jack O. Lantern",
-    // The snow people of Snowdrift Square.
+    // The snow people of Snowdrift.
     "snow-snug": "Snow cozy",
     "snow-floater": "Snow floater",
     "snow-party": "Snow party",
@@ -763,7 +763,7 @@ const es = {
     "scene.arctic.hint": "Osos polares, focas y narvales",
     "scene.mythical.name": "Criaturas míticas",
     "scene.mythical.hint": "Unicornios, dragones y sirenas",
-    "scene.winter.name": "Plaza Nevada",
+    "scene.winter.name": "Ventisquero",
     "scene.winter.hint": "Muñecos de nieve de todo tipo",
     "settings.hemisphere": "¿Dónde está tu clase?",
     "hemisphere.north.label": "Hemisferio norte",
@@ -1244,7 +1244,7 @@ const es = {
     "howling-wolf": "Lobo aullador",
     "great-boo": "El Gran Bu",
     "jack-o-lantern": "Jack O. Lantern",
-    // The snow people of Snowdrift Square.
+    // The snow people of Snowdrift.
     "snow-snug": "Calentita de nieve",
     "snow-floater": "Flotador de nieve",
     "snow-party": "Fiestero de nieve",
@@ -1432,7 +1432,7 @@ const fr = {
     "scene.arctic.hint": "Ours polaires, phoques et narvals",
     "scene.mythical.name": "Créatures mythiques",
     "scene.mythical.hint": "Licornes, dragons et sirènes",
-    "scene.winter.name": "Place des Neiges",
+    "scene.winter.name": "La Congère",
     "scene.winter.hint": "Des bonshommes de neige en tout genre",
     "settings.hemisphere": "Où se trouve votre classe ?",
     "hemisphere.north.label": "Hémisphère nord",
@@ -1917,7 +1917,7 @@ const fr = {
     "howling-wolf": "Loup hurleur",
     "great-boo": "Le Grand Bouh",
     "jack-o-lantern": "Jack O. Lantern",
-    // The snow people of Snowdrift Square.
+    // The snow people of Snowdrift.
     "snow-snug": "Douillette de neige",
     "snow-floater": "Flotteur de neige",
     "snow-party": "Fêtard de neige",

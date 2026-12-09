@@ -1,5 +1,5 @@
 /**
- * How snowpeople arrive in Snowdrift Square: everyone is on offer from the
+ * How snowpeople arrive in Snowdrift: everyone is on offer from the
  * first day, but the square is only open for a few weeks, so the roll is
  * steered towards the full set (`session/fullSet.ts`). Until the Class has
  * collected every snowperson once, none it has collected twice comes again.

@@ -1,5 +1,5 @@
 /**
- * When Snowdrift Square is on offer. Like Pumpkin Hollow it is a
+ * When Snowdrift is on offer. Like Pumpkin Hollow it is a
  * Limited-time Scene, but a simpler one: every snow person is out from the
  * first day, with no Unlock Days and no Newcomers. For its last week the
  * menus count down the days it has left, as the Hollow's did. Days are

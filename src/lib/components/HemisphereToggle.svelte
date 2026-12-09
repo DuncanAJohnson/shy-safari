@@ -1,7 +1,7 @@
 <script lang="ts">
   /**
    * Northern or southern hemisphere, for a Scene that has a southern look
-   * (Snowdrift Square: snow in the north, a beach in the south). A corner
+   * (Snowdrift: snow in the north, a beach in the south). A corner
    * switch, not a Setting, so a teacher can flip it without opening a panel.
    * The choice is still remembered with the settings on this computer.
    *

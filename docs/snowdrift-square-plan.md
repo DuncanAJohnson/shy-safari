@@ -1,4 +1,4 @@
-# Snowdrift Square: plan for a winter Limited-time Scene
+# Snowdrift: plan for a winter Limited-time Scene
 
 The Scene is in the app with three pilot snowpeople. This plan takes it
 to its full Roster of twelve and gives it its own Note. It borrows from
@@ -19,7 +19,7 @@ mittens and sledding are winter, not any one faith's holiday.
 
 ## The backdrop
 
-Snowdrift Square at dusk, drawn in the savanna's cartoon style (§1 and §2 of
+Snowdrift at dusk, drawn in the savanna's cartoon style (§1 and §2 of
 the art brief apply, as for the Hollow).
 
 - **Sky.** Dusk blue running down to a soft lavender and a thin band of
@@ -312,7 +312,7 @@ calendar. Only the look changes:
 
 The backdrop is a second file, `ambient/backdrop-south.svg`.
 
-**How a class gets it:** the teacher chooses. While Snowdrift Square is the
+**How a class gets it:** the teacher chooses. While Snowdrift is the
 Scene on screen, a globe button sits in the bottom right corner: blue sea and green blobby
 continents. It is the right way up for the Northern hemisphere; pressing it
 turns the globe over for the Southern. It is
@@ -342,7 +342,7 @@ Ariel and the duck ring is a plain rubber duck.
 1. **Too Loud in the south.** Settled: the same plain veil as the north.
 2. **Ambient Life in the south.** Falling snow stops and the sun breathes
    slowly. Gentle waves on the bay could join it.
-3. **Name.** "Snowdrift Square" is a working name.
+3. **Name.** "Snowdrift" is a working name.
 
 ## What is wired in so far
 

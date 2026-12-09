@@ -1,7 +1,7 @@
 /**
  * What the menus and the Scene's sign say about a Limited-time Scene on a
  * given day: that something new comes every school day in Pumpkin Hollow,
- * or how long it, or Snowdrift Square, has left.
+ * or how long it, or Snowdrift, has left.
  */
 
 import { t, type UiKey } from "$lib/i18n/index.svelte";

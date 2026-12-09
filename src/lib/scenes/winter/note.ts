@@ -1,5 +1,5 @@
 /**
- * How a Note looks in Snowdrift Square: a big cloud in the calm middle of
+ * How a Note looks in Snowdrift: a big cloud in the calm middle of
  * the sky, drawn as on the savanna (`savanna/NoteArt.svelte`). The plan's
  * hanging wooden sign is still to be drawn.
  */

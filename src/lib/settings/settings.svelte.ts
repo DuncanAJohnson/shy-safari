@@ -25,7 +25,7 @@ export type LoudResponse = "flee" | "pause";
 export type CounterMode = "arrived" | "present";
 /**
  * Which half of the world the class is in, for the one Scene that follows
- * the season: Snowdrift Square is snowy dusk in the north and a sunny
+ * the season: Snowdrift is snowy dusk in the north and a sunny
  * summer day, sunglasses and all, in the south.
  */
 export type Hemisphere = "north" | "south";

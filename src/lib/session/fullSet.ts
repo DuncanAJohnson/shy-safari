@@ -1,6 +1,6 @@
 /**
  * Arrivals that steer a Class towards the full set, for a Scene that is
- * only open for a while (Snowdrift Square, `scenes/winter/arrivals.ts`).
+ * only open for a while (Snowdrift, `scenes/winter/arrivals.ts`).
  *
  * Arrivals are normally a weighted roll (`roll.ts`), and a roll can keep
  * handing a class the same Common faces while a Rare never shows. Here, until
