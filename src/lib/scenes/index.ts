@@ -266,7 +266,6 @@ export const SCENES: Record<SceneId, SceneDef> = {
     departure: "run",
     whilePaused: "listen",
     note: MYTHICAL_NOTE,
-    isNew: true,
   },
   winter: {
     id: "winter",

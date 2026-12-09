@@ -103,8 +103,7 @@
     <path d="M150 556 L196 476 L406 476 L452 556 Z" fill="#5a4434"/>
     <path d="M166 556 l5 22 l5 -22 Z M190 556 l6 32 l6 -32 Z M216 556 l4 18 l4 -18 Z M238 556 l6 26 l6 -26 Z M262 556 l4 16 l4 -16 Z M430 556 l5 24 l5 -24 Z" fill="#cfe2f3"/>
     <path d="M166 528 L196 476 Q198 465 211 465 L391 465 Q404 465 406 476 L436 528 Q413.5 537 391 528 Q368.5 537 346 528 Q323.5 537 301 528 Q278.5 537 256 528 Q233.5 537 211 528 Q188.5 537 166 528 Z" fill="#dde6f1"/>
-    <!-- warm light on the snow, and drifts against the wall -->
-    <ellipse cx="300" cy="732" rx="150" ry="20" fill="#ffd166" opacity=".2"/>
+    <!-- drifts against the wall -->
     <path d="M140 722 C 150 700, 190 700, 214 712 C 232 704, 262 706, 276 718 L276 726 L140 728 Z" fill="#dbe4f0"/>
     <path d="M392 724 C 400 706, 440 702, 466 716 C 474 720, 476 726, 470 728 Z" fill="#dbe4f0"/>
   </g>

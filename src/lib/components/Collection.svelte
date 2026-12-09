@@ -10,6 +10,9 @@
     );
     return artUrls[key];
   }
+
+  /** How a Creature file keeps its sunglasses off (`winter/scene.css`). */
+  const HIDDEN_SHADES = 'class="wear-shades" display="none"';
 </script>
 
 <script lang="ts">
@@ -27,6 +30,7 @@
     unlockedSlugs,
   } from "$lib/scenes/halloween/calendar";
   import { unlocksIn } from "$lib/scenes/halloween/wording";
+  import { settings } from "$lib/settings/settings.svelte";
   import { today } from "$lib/today.svelte";
   import type { RarityTier, SceneId } from "$lib/scenes/types";
   import { TIER_WEIGHTS } from "$lib/session/roll";
@@ -46,6 +50,11 @@
   // svelte-ignore state_referenced_locally
   let sceneId = $state<SceneId>(app.scene.id);
   const scene = $derived(SCENES[sceneId]);
+  // The southern look puts sunglasses on a Scene's Creatures (Snowdrift), so
+  // the cards wear them too.
+  const shades = $derived(
+    settings.hemisphere === "south" && "backdrop-south" in scene.ambientArt,
+  );
 
   const TIERS: RarityTier[] = ["common", "uncommon", "rare"];
 
@@ -243,8 +252,13 @@
                     >
                       <img
                         src={artUrl(
-                          `${sceneId}/${def.slug}`,
-                          scene.creatureArt[def.slug],
+                          `${sceneId}/${def.slug}${shades ? "/shades" : ""}`,
+                          shades
+                            ? scene.creatureArt[def.slug].replace(
+                                HIDDEN_SHADES,
+                                'class="wear-shades"',
+                              )
+                            : scene.creatureArt[def.slug],
                         )}
                         alt=""
                         draggable="false"
