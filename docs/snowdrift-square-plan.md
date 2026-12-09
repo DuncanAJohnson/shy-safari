@@ -126,12 +126,10 @@ signature eye, a pink blush and a small smile. Outfits are what tells them
 apart, so each has its own headwear and its own main colour, and no two
 share both.
 
-There is one build, the same size for all twelve: two snowballs, twig arms
-with mittens, and one or more coal buttons. An outfit is painted on the body
-ball (a coat, a suit, scrubs), never built as a taller body with sleeves. No
-one has hair; bows, hats and crowns do that job. The table below is the
-cast; where a line further down mentions hair, braids, a ponytail or
-sleeves, the drawing leaves them out.
+There are two builds, sharing one head and face. Most are two snowballs. The
+Snow Party alone is three: a head, a middle ball and a big bottom ball. Sizes vary a little as well:
+the Reader and Snow Cozy are smaller and the Frog is a giant. Everyone has
+twig arms with mittens, and no one has hair.
 
 | Tier     | Snowperson         | Slug               | Headwear                          | Main colour | Motion  |
 | -------- | ------------------ | ------------------ | --------------------------------- | ----------- | ------- |

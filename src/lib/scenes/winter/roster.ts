@@ -19,7 +19,7 @@ export const WINTER_ROSTER: CreatureDef[] = [
   {
     slug: "snow-snug",
     tier: "common",
-    width: 88,
+    width: 80,
     motion: "bustle",
     flips: false,
     parts: ["part-arms"],
@@ -43,7 +43,7 @@ export const WINTER_ROSTER: CreatureDef[] = [
   {
     slug: "snow-reader",
     tier: "common",
-    width: 84,
+    width: 72,
     motion: "stroll",
     flips: false,
     parts: ["part-arms"],
@@ -91,7 +91,7 @@ export const WINTER_ROSTER: CreatureDef[] = [
   {
     slug: "snow-frog",
     tier: "rare",
-    width: 84,
+    width: 134,
     motion: "bounce",
     flips: false,
     parts: ["part-arms"],
