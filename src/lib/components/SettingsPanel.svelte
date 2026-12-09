@@ -61,7 +61,22 @@
   /** A backup the teacher chose, waiting for them to confirm. */
   let restoring = $state<{ name: string; file: ProgressFile } | null>(null);
 
-  let backupSection = $state<HTMLElement>();
+  let panel = $state<HTMLElement>();
+  let downloadButton = $state<HTMLButtonElement>();
+  /** "Show me" was pressed: the Download button stands out until it is used. */
+  let pointingAtDownload = $state(false);
+
+  /** The backup is the last thing in the panel, so go all the way down. */
+  function showBackup() {
+    pointingAtDownload = true;
+    panel?.scrollTo({
+      top: panel.scrollHeight,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
+    downloadButton?.focus({ preventScroll: true });
+  }
 
   /** The reminder has done its job once the buttons have been on screen. */
   function seenWhenVisible(node: HTMLElement) {
@@ -81,6 +96,7 @@
   }
 
   function downloadBackup() {
+    pointingAtDownload = false;
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(classes.exportProgress(), null, 2)], {
         type: "application/json",
@@ -135,6 +151,7 @@
   onclick={(event) => event.target === event.currentTarget && onclose()}
 >
   <aside
+    bind:this={panel}
     class="h-full w-full max-w-md overflow-y-auto bg-white p-4 pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1rem,env(safe-area-inset-bottom))] shadow-xl sm:p-6 sm:pr-[max(1.5rem,env(safe-area-inset-right))] sm:pb-[max(1.5rem,env(safe-area-inset-bottom))]"
     aria-label={t("settings.title")}
   >
@@ -159,8 +176,7 @@
         <p class="flex-1">{t("backup.reminder")}</p>
         <button
           class="shrink-0 rounded-md border border-amber-400 bg-white px-3 py-1 font-medium hover:bg-amber-100"
-          onclick={() =>
-            backupSection?.scrollIntoView({ behavior: "smooth", block: "end" })}
+          onclick={showBackup}
         >
           {t("backup.reminderShow")}
         </button>
@@ -402,14 +418,17 @@
       {/if}
     </section>
 
-    <section class="mt-6 space-y-3" bind:this={backupSection}>
+    <section class="mt-6 space-y-3">
       <h2 class="text-sm font-semibold tracking-wide text-slate-500 uppercase">
         {t("backup.title")}
       </h2>
       <p class="text-sm text-slate-600">{t("backup.hint")}</p>
       <div class="flex flex-wrap gap-2" {@attach seenWhenVisible}>
         <button
-          class="rounded-md border border-slate-400 px-3 py-1.5 text-sm font-medium hover:bg-slate-50"
+          bind:this={downloadButton}
+          class="rounded-md border px-3 py-1.5 text-sm font-medium transition-shadow {pointingAtDownload
+            ? 'border-amber-500 bg-amber-50 ring-4 ring-amber-300 hover:bg-amber-100'
+            : 'border-slate-400 hover:bg-slate-50'}"
           onclick={downloadBackup}
         >
           {t("backup.download")}
