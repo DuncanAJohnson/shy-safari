@@ -2,13 +2,16 @@
  * A nudge to download a backup before the December break, when a school
  * laptop is most likely to be wiped or swapped.
  *
- * Due from the first of December to Christmas Day, every year, until the
- * teacher has had the backup buttons in Settings in front of them. Kept for
+ * Due from the first of December to Christmas Day, every year, once the
+ * teacher has set up their Classes or ten Creatures have been collected, until the teacher asks to be shown the backup
+ * buttons in Settings or downloads a backup. Kept for
  * this computer rather than per Class, like the new-Scene flags
  * (`newScenes.svelte.ts`): it is the teacher who has seen them.
  */
 
 import { browser } from "$app/environment";
+import { sightings } from "$lib/session/sightings.svelte";
+import { classes } from "./classes.svelte";
 import { backupReminderYear } from "./progressFile";
 
 const STORAGE_KEY = "class-noise-level:backup-reminder-seen";
@@ -28,10 +31,14 @@ class BackupReminder {
 
   due(day: string | null): boolean {
     const year = backupReminderYear(day);
-    return year !== null && year !== this.#seen;
+    if (year === null || year === this.#seen) return false;
+    // Read so that this is worked out again as the Class on screen collects:
+    // the count itself comes from what every Class has saved.
+    void sightings.collected;
+    return classes.hasProgress;
   }
 
-  /** The backup buttons have just been on screen. */
+  /** The teacher has been shown the backup buttons, or has used them. */
   markSeen(day: string | null) {
     const year = backupReminderYear(day);
     if (year === null || year === this.#seen) return;

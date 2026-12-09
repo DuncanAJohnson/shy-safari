@@ -11,6 +11,7 @@
   import { backupReminder } from "$lib/classes/backupReminder.svelte";
   import { classes } from "$lib/classes/classes.svelte";
   import {
+    collectedCount,
     parseProgressFile,
     progressFileName,
     type ProgressFile,
@@ -88,27 +89,18 @@
         : "smooth",
     });
     downloadButton?.focus({ preventScroll: true });
-  }
-
-  /** The reminder has done its job once the buttons have been on screen. */
-  function seenWhenVisible(node: HTMLElement) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting))
-          backupReminder.markSeen(today.day);
-      },
-      { threshold: 1 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
+    // Asked for, not merely on screen: on a tall display the buttons are in
+    // view the moment Settings opens, before the reminder has been read.
+    backupReminder.markSeen(today.day);
   }
 
   function focus(node: HTMLElement) {
     node.focus();
   }
 
-  function downloadBackup() {
+  function downloadBackup(beforeRestore = false) {
     stopPointing();
+    backupReminder.markSeen(today.day);
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(classes.exportProgress(), null, 2)], {
         type: "application/json",
@@ -116,7 +108,7 @@
     );
     const link = document.createElement("a");
     link.href = url;
-    link.download = progressFileName(new Date());
+    link.download = progressFileName(new Date(), beforeRestore);
     link.click();
     URL.revokeObjectURL(url);
   }
@@ -435,12 +427,12 @@
         {t("backup.title")}
       </h2>
       <p class="text-sm text-slate-600">{t("backup.hint")}</p>
-      <div class="flex flex-wrap gap-2" {@attach seenWhenVisible}>
+      <div class="flex flex-wrap gap-2">
         <button
           bind:this={downloadButton}
           class="rounded-md border border-slate-400 px-3 py-1.5 text-sm font-medium hover:bg-slate-50"
           class:pointing={pointingAtDownload}
-          onclick={downloadBackup}
+          onclick={() => downloadBackup()}
         >
           {t("backup.download")}
         </button>
@@ -541,6 +533,11 @@
                 class="max-w-full truncate rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-sm text-slate-700"
               >
                 {className(info.name)}
+                <span class="text-slate-500">
+                  · {t("backup.restoreCollected", {
+                    count: collectedCount(info.sightings),
+                  })}
+                </span>
               </li>
             {/each}
           </ul>
@@ -551,7 +548,7 @@
         </p>
         <button
           class="mt-2 flex items-center gap-1.5 self-start rounded-md text-sm font-medium text-slate-900 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-900"
-          onclick={downloadBackup}
+          onclick={() => downloadBackup(true)}
         >
           <svg
             viewBox="0 0 24 24"

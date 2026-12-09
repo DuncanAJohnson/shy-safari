@@ -68,11 +68,8 @@ const en = {
     "scene.mythical.hint": "Unicorns, dragons and mermaids",
     "scene.winter.name": "Snowdrift",
     "scene.winter.hint": "Snowpeople galore",
-    "settings.hemisphere": "Where is your class?",
     "hemisphere.north.label": "Northern hemisphere",
-    "hemisphere.north.hint": "A snowy winter evening",
     "hemisphere.south.label": "Southern hemisphere",
-    "hemisphere.south.hint": "Summer sun, and sunglasses",
     "scene.halloween.name": "Halloween",
     "scene.halloween.hint": "Bats, ghosts and jack-o'-lanterns",
     "hollow.limited": "Limited time",
@@ -203,6 +200,10 @@ const en = {
     "backup.undo": "Undo restore",
     "backup.undoHint":
       "Bring back the classes you had before you restored the backup",
+    "backup.undoQuestion":
+      "Undo the restore? Anything collected or changed since then will be lost.",
+    "backup.undoYes": "Yes, undo",
+    "backup.restoreCollected": "{count} collected",
     "backup.reminder":
       "The holiday break is coming. Download a backup of your classes before you go.",
     "backup.reminderShow": "Show me",
@@ -689,6 +690,30 @@ const enScenes = {
     "blocked.title": "The telescope needs to hear the room",
     "notes.ink.dark": "White",
   },
+  winter: {
+    "start.shy": "Shh… these snowpeople are shy!",
+    "controls.animals": "Snowpeople",
+    "loud.flee.label": "Snowpeople run away",
+    "loud.pause.hint": "Snowpeople hold still and no new ones come out",
+    "settings.arrival": "How often snowpeople arrive",
+    "settings.aboutEvery": "About one snowperson every",
+    "settings.summon": "Bring out every snowperson",
+    "rate.hint": "about one snowperson every {minutes} minutes",
+    "settings.showCounter": "Count snowpeople as they arrive",
+    "counter.label": "Snowpeople arrived: {count}",
+    "counter.presentLabel": "Snowpeople here now: {count}",
+    "counter.arrived.label": "Total snowpeople arrived",
+    "counter.present.label": "Snowpeople here now",
+    "counter.present.hint": "Goes down when snowpeople run away",
+    "meter.arriving": "Snowpeople are arriving",
+    "meter.goal":
+      "Snowpeople arrive while the room stays left of the line ({goal}%)",
+    "collection.title": "Snowpeople",
+    "chance.common.label": "Chance of common snowpeople",
+    "chance.uncommon.label": "Chance of uncommon snowpeople",
+    "chance.rare.label": "Chance of rare snowpeople",
+    "blocked.title": "The snowpeople need to hear the room",
+  },
 } as const satisfies { [S in SceneId]?: Partial<Record<UiKey, string>> };
 
 type SceneWording = {
@@ -765,11 +790,8 @@ const es = {
     "scene.mythical.hint": "Unicornios, dragones y sirenas",
     "scene.winter.name": "Ventisquero",
     "scene.winter.hint": "Muñecos de nieve de todo tipo",
-    "settings.hemisphere": "¿Dónde está tu clase?",
     "hemisphere.north.label": "Hemisferio norte",
-    "hemisphere.north.hint": "Una tarde nevada de invierno",
     "hemisphere.south.label": "Hemisferio sur",
-    "hemisphere.south.hint": "Sol de verano y gafas de sol",
     "scene.halloween.name": "Halloween",
     "scene.halloween.hint": "Murciélagos, fantasmas y calabazas",
     "hollow.limited": "Por tiempo limitado",
@@ -902,6 +924,10 @@ const es = {
     "backup.undo": "Deshacer restauración",
     "backup.undoHint":
       "Recupera las clases que tenías antes de restaurar la copia",
+    "backup.undoQuestion":
+      "¿Deshacer la restauración? Se perderá todo lo reunido o cambiado desde entonces.",
+    "backup.undoYes": "Sí, deshacer",
+    "backup.restoreCollected": "{count} reunidos",
     "backup.reminder":
       "Se acercan las vacaciones. Descarga una copia de tus clases antes de irte.",
     "backup.reminderShow": "Ver",
@@ -1104,6 +1130,31 @@ const es = {
       "chance.rare.label": "Probabilidad de avistamientos raros",
       "blocked.title": "El telescopio necesita oír el aula",
       "notes.ink.dark": "Blanco",
+    },
+    winter: {
+      "start.shy": "Shh… ¡estos muñecos de nieve son tímidos!",
+      "controls.animals": "Muñecos de nieve",
+      "loud.flee.label": "Los muñecos de nieve se escapan",
+      "loud.pause.hint":
+        "Los muñecos de nieve se quedan quietos y no sale ninguno nuevo",
+      "settings.arrival": "Con qué frecuencia llegan muñecos de nieve",
+      "settings.aboutEvery": "Más o menos un muñeco de nieve cada",
+      "settings.summon": "Sacar a todos los muñecos de nieve",
+      "rate.hint": "más o menos un muñeco de nieve cada {minutes} minutos",
+      "settings.showCounter": "Contar los muñecos de nieve a medida que llegan",
+      "counter.label": "Muñecos de nieve que han llegado: {count}",
+      "counter.presentLabel": "Muñecos de nieve aquí ahora: {count}",
+      "counter.arrived.label": "Total de muñecos de nieve llegados",
+      "counter.present.label": "Muñecos de nieve aquí ahora",
+      "counter.present.hint": "Baja cuando los muñecos de nieve se escapan",
+      "meter.arriving": "Están llegando muñecos de nieve",
+      "meter.goal":
+        "Los muñecos de nieve llegan mientras el aula se mantiene a la izquierda de la línea ({goal}%)",
+      "collection.title": "Muñecos de nieve",
+      "chance.common.label": "Probabilidad de muñecos de nieve comunes",
+      "chance.uncommon.label": "Probabilidad de muñecos de nieve poco comunes",
+      "chance.rare.label": "Probabilidad de muñecos de nieve raros",
+      "blocked.title": "Los muñecos de nieve necesitan oír el aula",
     },
   },
   creatures: {
@@ -1434,11 +1485,8 @@ const fr = {
     "scene.mythical.hint": "Licornes, dragons et sirènes",
     "scene.winter.name": "La Congère",
     "scene.winter.hint": "Des bonshommes de neige en tout genre",
-    "settings.hemisphere": "Où se trouve votre classe ?",
     "hemisphere.north.label": "Hémisphère nord",
-    "hemisphere.north.hint": "Un soir d’hiver enneigé",
     "hemisphere.south.label": "Hémisphère sud",
-    "hemisphere.south.hint": "Soleil d’été et lunettes de soleil",
     "scene.halloween.name": "Halloween",
     "scene.halloween.hint": "Chauves-souris, fantômes et citrouilles",
     "hollow.limited": "Édition limitée",
@@ -1572,6 +1620,10 @@ const fr = {
     "backup.undo": "Annuler la restauration",
     "backup.undoHint":
       "Retrouvez les classes que vous aviez avant de restaurer la sauvegarde",
+    "backup.undoQuestion":
+      "Annuler la restauration ? Tout ce qui a été réuni ou modifié depuis sera perdu.",
+    "backup.undoYes": "Oui, annuler",
+    "backup.restoreCollected": "{count} réunis",
     "backup.reminder":
       "Les vacances approchent. Téléchargez une sauvegarde de vos classes avant de partir.",
     "backup.reminderShow": "Voir",
@@ -1777,6 +1829,34 @@ const fr = {
       "chance.rare.label": "Probabilité des observations rares",
       "blocked.title": "Le télescope a besoin d’entendre la classe",
       "notes.ink.dark": "Blanc",
+    },
+    winter: {
+      "start.shy": "Chut… ces bonshommes de neige sont timides !",
+      "controls.animals": "Bonshommes de neige",
+      "loud.flee.label": "Les bonshommes de neige s’enfuient",
+      "loud.pause.hint":
+        "Les bonshommes de neige ne bougent plus et aucun nouveau n’arrive",
+      "settings.arrival": "Fréquence d’arrivée des bonshommes de neige",
+      "settings.aboutEvery": "Environ un bonhomme de neige toutes les",
+      "settings.summon": "Faire venir tous les bonshommes de neige",
+      "rate.hint": "environ un bonhomme de neige toutes les {minutes} minutes",
+      "settings.showCounter": "Compter les bonshommes de neige à leur arrivée",
+      "counter.label": "Bonshommes de neige arrivés : {count}",
+      "counter.presentLabel": "Bonshommes de neige présents : {count}",
+      "counter.arrived.label": "Total des bonshommes de neige arrivés",
+      "counter.present.label": "Bonshommes de neige présents",
+      "counter.present.hint":
+        "Diminue quand des bonshommes de neige s’enfuient",
+      "meter.arriving": "Des bonshommes de neige arrivent",
+      "meter.goal":
+        "Les bonshommes de neige arrivent tant que la classe reste à gauche de la ligne ({goal}%)",
+      "collection.title": "Bonshommes de neige",
+      "chance.common.label": "Probabilité de bonshommes de neige courants",
+      "chance.uncommon.label":
+        "Probabilité de bonshommes de neige peu courants",
+      "chance.rare.label": "Probabilité de bonshommes de neige rares",
+      "blocked.title":
+        "Les bonshommes de neige ont besoin d’entendre la classe",
     },
   },
   creatures: {

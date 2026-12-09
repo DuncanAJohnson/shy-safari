@@ -5,11 +5,13 @@
  * Plain data, free of storage and state, so the rules are easy to test;
  * `classes.svelte.ts` reads and writes what this describes.
  *
- * Only progress is kept. The Creatures out in a Scene right now, Notes, the
- * Timer and the settings belong to the Session or the room, not to the
- * backup.
+ * Progress is what it is for. The Creatures out in a Scene right now, Notes,
+ * the Timer and most settings belong to the Session or the room, not to the
+ * backup. The one setting it does carry is the microphone calibration, which
+ * is a chore to redo.
  */
 
+import type { Calibration } from "$lib/audio/calibration";
 import { cleanName, parseClassList, type ClassList } from "./classList";
 
 export const PROGRESS_FORMAT = "shy-safari-progress";
@@ -30,6 +32,46 @@ export interface ProgressFile {
   createdAt: string;
   currentId: string;
   classes: ProgressClass[];
+  /** The microphone calibration, when one had been made. */
+  calibration?: Calibration;
+}
+
+/** The calibration that was saved, or null if it is not a usable one. */
+export function parseCalibration(saved: unknown): Calibration | null {
+  if (!saved || typeof saved !== "object") return null;
+  const { quiet, talking } = saved as Partial<Calibration>;
+  return typeof quiet === "number" &&
+    typeof talking === "number" &&
+    Number.isFinite(quiet) &&
+    Number.isFinite(talking) &&
+    talking > quiet
+    ? { quiet, talking }
+    : null;
+}
+
+/** How many different Creatures a Class has collected, over every Scene. */
+export function collectedCount(sightings: SightingCounts): number {
+  return Object.keys(sightings).length;
+}
+
+/** How much must be collected, over every Class, to be worth a reminder. */
+export const REMINDER_COLLECTED = 10;
+
+/**
+ * Whether there is enough here to remind the teacher to back it up: they
+ * have set their Classes up (named one, or added another), or the Classes
+ * have collected ten Creatures or more between them.
+ */
+export function hasProgress(classes: ProgressClass[]): boolean {
+  const collected = classes.reduce(
+    (sum, { sightings }) => sum + collectedCount(sightings),
+    0,
+  );
+  return (
+    classes.length > 1 ||
+    classes.some(({ name }) => name !== "") ||
+    collected >= REMINDER_COLLECTED
+  );
 }
 
 /** Whatever was saved, keeping only whole, positive counts. */
@@ -46,6 +88,7 @@ export function buildProgressFile(
   list: ClassList,
   sightingsOf: (classId: string) => SightingCounts,
   now: Date,
+  calibration: Calibration | null = null,
 ): ProgressFile {
   return {
     format: PROGRESS_FORMAT,
@@ -57,6 +100,7 @@ export function buildProgressFile(
       name,
       sightings: parseSightings(sightingsOf(id)),
     })),
+    ...(calibration ? { calibration } : {}),
   };
 }
 
@@ -94,19 +138,26 @@ export function parseProgressFile(text: string): ProgressFile | null {
     typeof file.createdAt === "string" && !isNaN(Date.parse(file.createdAt))
       ? file.createdAt
       : "";
+  const calibration = parseCalibration(file.calibration);
   return {
     format: PROGRESS_FORMAT,
     version: PROGRESS_VERSION,
     createdAt,
     currentId: seen.has(list.currentId) ? list.currentId : classes[0].id,
     classes,
+    ...(calibration ? { calibration } : {}),
   };
 }
 
-/** `shy-safari-backup-2026-12-08.json`, by the teacher's own calendar. */
-export function progressFileName(now: Date): string {
+/**
+ * `shy-safari-backup-2026-12-08.json`, by the teacher's own calendar. The
+ * copy offered just before a restore says so in its name, so it cannot be
+ * mistaken for the backup being restored.
+ */
+export function progressFileName(now: Date, beforeRestore = false): string {
   const pad = (value: number) => String(value).padStart(2, "0");
-  return `shy-safari-backup-${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}.json`;
+  const day = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  return `shy-safari-backup-${day}${beforeRestore ? "-before-restore" : ""}.json`;
 }
 
 /**

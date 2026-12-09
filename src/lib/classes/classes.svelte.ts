@@ -12,7 +12,9 @@
  */
 
 import { browser } from "$app/environment";
+import type { Calibration } from "$lib/audio/calibration";
 import { SCENE_IDS } from "$lib/scenes/types";
+import { settings } from "$lib/settings/settings.svelte";
 import {
   addClass,
   firstClassList,
@@ -25,6 +27,8 @@ import {
 import {
   buildProgressFile,
   canUndoRestore,
+  hasProgress,
+  parseCalibration,
   parseSightings,
   type ProgressFile,
 } from "./progressFile";
@@ -39,9 +43,33 @@ const STORAGE_KEY = "class-noise-level:classes";
 const UNDO_KEY = "class-noise-level:restore-undo";
 const ALL_CLASSES = "class-noise-level:class:";
 
+/**
+ * Stamped whenever a restore or its undo replaces the Classes, so that this
+ * app open in another tab hears of it (a `storage` event) and reloads. Left
+ * alone, that tab would write what it still had in memory back over them.
+ */
+const REPLACED_KEY = "class-noise-level:classes-replaced";
+
 interface RestoreUndo {
   at: number;
   keys: Record<string, string>;
+  /** The calibration the restore replaced; absent if it left it alone. */
+  calibration?: Calibration | null;
+}
+
+function announceReplaced() {
+  try {
+    localStorage.setItem(REPLACED_KEY, String(Date.now()));
+  } catch {
+    // The other tab is not told. Nothing here depends on it.
+  }
+}
+
+if (browser) {
+  addEventListener("storage", (event: StorageEvent) => {
+    if (event.key === REPLACED_KEY && event.newValue !== null)
+      location.reload();
+  });
 }
 
 /** Every key the Classes own: the list itself, and all each one kept. */
@@ -171,7 +199,13 @@ class Classes {
         }
       },
       new Date(),
+      settings.calibration,
     );
+  }
+
+  /** Whether there is enough to remind the teacher about (`hasProgress`). */
+  get hasProgress(): boolean {
+    return hasProgress(this.exportProgress().classes);
   }
 
   /**
@@ -190,6 +224,7 @@ class Classes {
         keys: Object.fromEntries(
           classKeys().map((key) => [key, localStorage.getItem(key) ?? ""]),
         ),
+        ...(file.calibration ? { calibration: settings.calibration } : {}),
       };
       writes.push([UNDO_KEY, JSON.stringify(undo)]);
     } catch {
@@ -227,6 +262,9 @@ class Classes {
     for (const { id } of this.#list.classes) {
       if (!kept.has(id)) this.#forget(id);
     }
+    // A backup made before a calibration leaves this computer's alone.
+    if (file.calibration) settings.calibration = file.calibration;
+    announceReplaced();
     return true;
   }
 
@@ -251,6 +289,9 @@ class Classes {
         localStorage.setItem(key, value);
       }
       localStorage.removeItem(UNDO_KEY);
+      if (undo.calibration !== undefined)
+        settings.calibration = parseCalibration(undo.calibration);
+      announceReplaced();
       return true;
     } catch {
       return false;

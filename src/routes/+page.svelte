@@ -79,6 +79,8 @@
   let infoOpen = $state(false);
   let classesOpen = $state(false);
   let classMenuOpen = $state(false);
+  /** Asking before taking a restore back (`classes.undoRestore`). */
+  let confirmingUndo = $state(false);
   let sceneMenuOpen = $state(false);
   let fullScreen = $state(false);
   let controlsVisible = $state(true);
@@ -226,7 +228,10 @@
      or touch events of its own, and must not let the controls fade. -->
 <svelte:window
   onmousemove={wake}
-  onkeydown={wake}
+  onkeydown={(event) => {
+    if (event.key === "Escape") confirmingUndo = false;
+    wake();
+  }}
   ontouchstart={wake}
   onpointerdown={wake}
   onpointermove={wake}
@@ -360,25 +365,54 @@
         />
         {#if classes.canUndoRestore(today.now)}
           <!-- For a little while after restoring a backup: take it back. -->
-          <button
-            class="flex h-11 shrink-0 items-center gap-2 rounded-full bg-white/95 px-4 text-sm font-medium text-slate-700 shadow-lg hover:bg-white"
-            title={t("backup.undoHint")}
-            onclick={() => classes.undoRestore() && location.reload()}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              class="size-4 shrink-0"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+          <div class="relative shrink-0">
+            <button
+              class="flex h-11 shrink-0 items-center gap-2 rounded-full bg-white/95 px-4 text-sm font-medium text-slate-700 shadow-lg hover:bg-white"
+              class:bg-slate-100={confirmingUndo}
+              title={t("backup.undoHint")}
+              aria-expanded={confirmingUndo}
+              onclick={() => (confirmingUndo = !confirmingUndo)}
             >
-              <path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
-            </svg>
-            <span class="max-sm:sr-only">{t("backup.undo")}</span>
-          </button>
+              <svg
+                viewBox="0 0 24 24"
+                class="size-4 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+              </svg>
+              <span class="max-sm:sr-only">{t("backup.undo")}</span>
+            </button>
+            {#if confirmingUndo}
+              <!-- Undoing throws away whatever came after the restore, so it
+                 asks first, as Reset does. -->
+              <div
+                class="absolute top-full left-0 z-10 mt-2 flex w-72 max-w-[calc(100vw-2rem)] flex-wrap items-center gap-2 rounded-2xl bg-white/95 px-4 py-3 shadow-lg"
+                role="alertdialog"
+                aria-label={t("backup.undo")}
+              >
+                <span class="w-full text-sm text-slate-700"
+                  >{t("backup.undoQuestion")}</span
+                >
+                <button
+                  class="rounded-full bg-rose-600 px-4 py-2 text-sm font-medium text-white"
+                  onclick={() => classes.undoRestore() && location.reload()}
+                >
+                  {t("backup.undoYes")}
+                </button>
+                <button
+                  class="rounded-full border border-slate-300 px-4 py-2 text-sm hover:bg-slate-50"
+                  onclick={() => (confirmingUndo = false)}
+                >
+                  {t("common.cancel")}
+                </button>
+              </div>
+            {/if}
+          </div>
         {/if}
       </div>
       <div class="pointer-events-auto flex shrink-0 gap-2">
